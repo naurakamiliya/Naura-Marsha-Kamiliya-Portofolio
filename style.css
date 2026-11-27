@@ -24,6 +24,7 @@
   --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-script: 'Caveat', cursive;
+  --font-preloader: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --container-max: 1220px;
   --container-pad: clamp(1.25rem, 3.5vw, 2.75rem);
@@ -106,6 +107,234 @@ a {
 
 .skip-link:focus {
   top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   2B. FULLSCREEN ENTRANCE PRELOADER — NAURA SOFT JELLY LOVE VERSION
+   -------------------------------------------------------------------------- */
+.naura-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #FFBF23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  will-change: transform, visibility;
+  animation: preloaderCurtainLift 0.78s cubic-bezier(0.72, 0, 0.2, 1) 2.78s forwards;
+}
+
+.preloader-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+}
+
+/* 5 Asymmetrical Hand-Drawn Love Heart Doodles Above NAURA */
+.preloader-hearts {
+  position: relative;
+  width: 100%;
+  height: clamp(2.4rem, 5.2vw, 3.6rem);
+  margin-bottom: clamp(0.15rem, 0.5vw, 0.35rem);
+  pointer-events: none;
+}
+
+.doodle-heart {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity;
+  animation: heartDoodlePop 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.doodle-heart.heart-1 {
+  left: 6%;
+  bottom: 2px;
+  width: clamp(21px, 3.3vw, 30px);
+  --heart-rot: -15deg;
+  animation-delay: 1.36s;
+}
+
+.doodle-heart.heart-2 {
+  left: 26%;
+  bottom: 16px;
+  width: clamp(16px, 2.5vw, 23px);
+  --heart-rot: 11deg;
+  animation-delay: 1.46s;
+}
+
+.doodle-heart.heart-3 {
+  left: 46%;
+  bottom: 6px;
+  width: clamp(27px, 4.2vw, 39px);
+  --heart-rot: -8deg;
+  animation-delay: 1.56s;
+}
+
+.doodle-heart.heart-4 {
+  left: 70%;
+  bottom: 17px;
+  width: clamp(19px, 3vw, 27px);
+  --heart-rot: 15deg;
+  animation-delay: 1.66s;
+}
+
+.doodle-heart.heart-5 {
+  left: 87%;
+  bottom: 2px;
+  width: clamp(20px, 3.1vw, 28px);
+  --heart-rot: -12deg;
+  animation-delay: 1.76s;
+}
+
+/* Centered NAURA Word — Fredoka Bold (700) */
+.preloader-word {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-preloader);
+  font-size: clamp(3.6rem, 11.5vw, 7.8rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: #171717;
+}
+
+.jelly-char {
+  display: inline-block;
+  transform-origin: 50% 88%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: nauraSoftJellyBounce 1.32s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.jelly-char.char-1 { animation-delay: 0.12s; }
+.jelly-char.char-2 { animation-delay: 0.25s; }
+.jelly-char.char-3 { animation-delay: 0.38s; }
+.jelly-char.char-4 { animation-delay: 0.51s; }
+.jelly-char.char-5 { animation-delay: 0.64s; }
+
+/* Hand-Drawn Textured Chalk Underline Below NAURA */
+.preloader-chalk-wrap {
+  width: 102%;
+  margin-top: clamp(0.15rem, 0.6vw, 0.4rem);
+  pointer-events: none;
+}
+
+.preloader-chalk-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.chalk-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  will-change: stroke-dashoffset;
+}
+
+.chalk-main {
+  animation: chalkDrawStroke 0.62s cubic-bezier(0.25, 0.9, 0.35, 1) 1.52s forwards;
+}
+
+.chalk-bristle-bottom {
+  opacity: 0.76;
+  animation: chalkDrawStroke 0.62s cubic-bezier(0.25, 0.9, 0.35, 1) 1.55s forwards;
+}
+
+.chalk-bristle-top {
+  opacity: 0.6;
+  animation: chalkDrawStroke 0.62s cubic-bezier(0.25, 0.9, 0.35, 1) 1.58s forwards;
+}
+
+/* Keyframes: Super Soft Jelly Bounce for N -> A -> U -> R -> A */
+@keyframes nauraSoftJellyBounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -135%, 0) scale3d(0.86, 1.15, 1) rotate(-5deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+    transform: translate3d(0, 6%, 0) scale3d(1.24, 0.76, 1) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(0, -22%, 0) scale3d(0.92, 1.09, 1) rotate(-1.8deg);
+  }
+  64% {
+    transform: translate3d(0, 3%, 0) scale3d(1.11, 0.90, 1) rotate(1.1deg);
+  }
+  76% {
+    transform: translate3d(0, -7%, 0) scale3d(0.97, 1.04, 1) rotate(-0.6deg);
+  }
+  87% {
+    transform: translate3d(0, 1.2%, 0) scale3d(1.04, 0.965, 1) rotate(0.3deg);
+  }
+  94% {
+    transform: translate3d(0, -0.8%, 0) scale3d(0.99, 1.01, 1) rotate(-0.15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+/* Keyframes: Soft Elastic Pop-In for Love Heart Doodles */
+@keyframes heartDoodlePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.2) rotate(calc(var(--heart-rot, 0deg) - 10deg));
+  }
+  54% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.15) rotate(calc(var(--heart-rot, 0deg) + 4deg));
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, 1px, 0) scale(0.95) rotate(calc(var(--heart-rot, 0deg) - 2deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1) rotate(var(--heart-rot, 0deg));
+  }
+}
+
+/* Keyframes: Left-to-Right Hand-Drawn Chalk Stroke */
+@keyframes chalkDrawStroke {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Keyframes: Seamless Upward Curtain Exit Transition */
+@keyframes preloaderCurtainLift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  98% {
+    transform: translate3d(0, -102%, 0);
+    visibility: visible;
+    pointer-events: none;
+  }
+  100% {
+    transform: translate3d(0, -104%, 0);
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .container {
@@ -2649,6 +2878,13 @@ a.quick-info-val:hover {
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
+  .naura-preloader {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }
