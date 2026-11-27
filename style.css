@@ -505,13 +505,13 @@ a {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 1.8vw, 1.85rem);
+  gap: clamp(0.8rem, 1.4vw, 1.5rem);
 }
 
 .nav-link {
   position: relative;
   font-family: var(--font-heading);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-primary);
   padding-block: 0.35rem;
@@ -1985,11 +1985,234 @@ a.quick-info-val:hover {
 }
 
 /* --------------------------------------------------------------------------
+   9B. SELECTED WORK SAMPLES / BUKTI HASIL KERJA SECTION (#portfolio)
+   -------------------------------------------------------------------------- */
+.portfolio-section {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+}
+
+.work-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.work-sample-card {
+  height: 100%;
+  background-color: var(--bg-main);
+  border-radius: 12px;
+  border: 1px solid rgba(236, 236, 236, 0.95);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-out-smooth),
+              box-shadow 0.3s var(--ease-out-smooth),
+              border-color 0.3s var(--ease-out-smooth);
+}
+
+.work-sample-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--yellow-primary);
+}
+
+/* Consistent Document Thumbnail Container Preserving Original Aspect Ratio */
+.ws-thumb-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0.75rem;
+  background-color: #F3F3F3;
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ws-number-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 6px;
+  background-color: var(--black-decor);
+  color: var(--yellow-primary);
+  border: 1.5px solid var(--yellow-primary);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(23, 23, 23, 0.18);
+}
+
+.ws-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background-color: #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(23, 23, 23, 0.08);
+  display: block;
+  transition: transform 0.42s var(--ease-out-smooth);
+}
+
+.work-sample-card:hover .ws-thumb-img {
+  transform: scale(1.035);
+}
+
+/* Equalized Card Content Body */
+.ws-card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.ws-meta-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.ws-org-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  background-color: var(--yellow-tint);
+  border: 1px solid var(--yellow-primary);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.ws-dept-period {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ws-title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.ws-desc {
+  flex-grow: 1;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.ws-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.95rem;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-tags li {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.26rem 0.6rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  transition: background-color 0.22s var(--ease-out-smooth),
+              border-color 0.22s var(--ease-out-smooth);
+}
+
+.work-sample-card:hover .ws-tags li {
+  background-color: var(--yellow-tint);
+  border-color: rgba(255, 191, 35, 0.5);
+}
+
+.ws-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.68rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 5px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease-out-smooth),
+              color 0.25s var(--ease-out-smooth),
+              border-color 0.25s var(--ease-out-smooth),
+              transform 0.25s var(--ease-out-smooth),
+              box-shadow 0.25s var(--ease-out-smooth);
+}
+
+.ws-btn-view {
+  background-color: var(--yellow-primary);
+  color: var(--text-primary);
+  border: 1.5px solid var(--yellow-primary);
+}
+
+.ws-btn-view:hover {
+  background-color: #EAA90E;
+  border-color: #EAA90E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 191, 35, 0.32);
+}
+
+.ws-btn-download {
+  background-color: var(--black-decor);
+  color: var(--bg-main);
+  border: 1.5px solid var(--black-decor);
+}
+
+.ws-btn-download:hover {
+  background-color: #303030;
+  border-color: #303030;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(28, 28, 28, 0.22);
+}
+
+/* --------------------------------------------------------------------------
    10. LEADERSHIP & ORGANIZATIONAL EXPERIENCE SECTION
    -------------------------------------------------------------------------- */
 .leadership-section {
   padding-block: clamp(4.5rem, 8vw, 7rem);
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--border-light);
 }
 
 .leadership-cards-grid {
@@ -2629,11 +2852,11 @@ a.quick-info-val:hover {
 /* Laptop (<= 1140px) — Keep desktop navbar and hero side-by-side without crowding */
 @media (max-width: 1140px) {
   .nav-list {
-    gap: 0.85rem;
+    gap: 0.65rem;
   }
 
   .nav-link {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .hero-left {
@@ -2675,12 +2898,10 @@ a.quick-info-val:hover {
     margin-right: -0.5rem;
   }
 
-  .floating-highlights-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .floating-highlights-grid,
+  .work-samples-grid,
   .leadership-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .exp-card {
@@ -2817,8 +3038,10 @@ a.quick-info-val:hover {
   }
 
   .cert-cards-row,
+  .work-samples-grid,
   .leadership-cards-grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
   }
 
   .tools-header-right {
